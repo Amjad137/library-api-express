@@ -1,0 +1,88 @@
+const Books = [
+  {
+    id: 1,
+    title: 'Clean Code',
+    author: 'Robert C.',
+    quantity: 4,
+    category: 'programming',
+  },
+  {
+    id: 2,
+    title: 'Full stack software development',
+    author: 'Mr. Amjadh Hussain',
+    quantity: 10,
+    category: 'education',
+  },
+  {
+    id: 3,
+    title: 'The Secret',
+    author: 'Mr. Jeesan Ahamed',
+    quantity: 5,
+    category: 'self-help',
+  },
+  {
+    id: 4,
+    title: 'Harry Potter',
+    author: 'J.K. Rowling',
+    quantity: 0,
+    category: 'fantasy',
+  },
+  {
+    id: 5,
+    title: 'The Adventures of Tom Sawyer',
+    author: 'Mark Twain',
+    quantity: 7,
+    category: 'adventure',
+  },
+  {
+    id: 6,
+    title: 'Oliver Twist',
+    author: 'Charles Dickens',
+    quantity: 0,
+    category: 'classic',
+  },
+  {
+    id: 7,
+    title: 'The Jungle Book',
+    author: 'Rudyard Kipling',
+    quantity: 8,
+    category: 'adventure',
+  },
+  {
+    id: 8,
+    title: 'Alice in Wonderland',
+    author: 'Lewis Carroll',
+    quantity: 4,
+    category: 'fantasy',
+  },
+  {
+    id: 9,
+    title: 'The Psychology of Money',
+    author: 'J.K. Heilin',
+    quantity: 8,
+    category: 'finance',
+  },
+  {
+    id: 10,
+    title: 'The Hobbit',
+    author: 'J.R.R. Tolkien',
+    quantity: 8,
+    category: 'fantasy',
+  },
+  {
+    id: 11,
+    title: 'Romeo and Juliet',
+    author: 'William Shakespeare',
+    quantity: 5,
+    category: 'romance',
+  },
+  {
+    id: 12,
+    title: 'Mulla Tales',
+    author: 'Anshaf',
+    quantity: 8,
+    category: 'humor',
+  },
+];
+
+export default Books;
