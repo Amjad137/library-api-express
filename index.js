@@ -1,7 +1,15 @@
 import express from 'express';
 import Books from './books/books-data.js';
+import cors from 'cors';
 
 const app = express();
+
+//use -> middleware
+app.use(
+  cors({
+    origin: 'http://localhost:3000',
+  }),
+);
 
 app.use(express.json());
 
@@ -12,8 +20,11 @@ app.get('/', (req, res) => {
 
 // Get All Books
 app.get('/books', (req, res) => {
+  console.log('I got the request');
   res.send(Books);
 });
+
+//localhost:8000/books
 
 //Get Book By ID
 app.get('/books/:id', (req, res) => {
