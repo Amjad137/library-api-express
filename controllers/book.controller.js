@@ -1,5 +1,5 @@
-import Book from '../models/book.model.js';
 import mongoose from 'mongoose';
+import Book from '../models/book.model.js';
 
 export const getAllBooks = async (req, res) => {
   try {
@@ -7,6 +7,7 @@ export const getAllBooks = async (req, res) => {
 
     res.json(books);
   } catch (error) {
+    console.error(error);
     res.status(500).json({
       message: 'Failed to fetch books',
     });
@@ -80,6 +81,7 @@ export const createBook = async (req, res) => {
       book: newBook,
     });
   } catch (error) {
+    console.error(error);
     res.status(500).json({
       message: 'Failed to create book',
     });
@@ -100,7 +102,7 @@ export const updateBook = async (req, res) => {
         message: 'Quantity should be greater than or equal to zero',
       });
     }
-    const fetchedBook = Book.findById(id);
+    const fetchedBook = await Book.findById(id);
 
     if (!fetchedBook) {
       return res.status(404).json({ message: 'Book not found' });
