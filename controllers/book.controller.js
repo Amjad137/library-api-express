@@ -1,11 +1,72 @@
 import mongoose from 'mongoose';
 import Book from '../models/book.model.js';
 
+//category, searchKey, inStock, sortBy(createdAt), sortOrder(asc, desc), page, limit
 export const getAllBooks = async (req, res) => {
   try {
-    const books = await Book.find();
+    const {
+      category,
+      searchKey,
+      inStock,
+      sortBy = 'createdAt',
+      sort = 'desc',
+      page = 1,
+      limit = 10,
+    } = req.query;
+    console.log('🚀 ~ getAllBooks ~ searchKey:', searchKey);
 
-    res.json(books);
+    const filter = {};
+    if (category) {
+      filter.category = category.toLowerCase();
+    }
+
+    if (searchKey) {
+      filter.$or = [
+        { title: { $regex: searchKey, $options: 'i' } },
+        { author: { $regex: searchKey, $options: 'i' } },
+        { category: { $regex: searchKey, $options: 'i' } },
+      ];
+    }
+
+    if (inStock === 'true') {
+      filter.quantity = { $gt: 0 };
+    } else if (inStock === 'false') {
+      filter.quantity = 0;
+    }
+
+    const allowedSortFields = ['title', 'author', 'quantity', 'createdAt'];
+    const sortField = allowedSortFields.includes(sortBy) ? sortBy : 'createdAt';
+    const sortOrder = sort === 'asc' ? 1 : -1;
+
+    const pageNumber = Math.max(1, Number(page) || 1);
+    const limitNumber = Math.min(50, Math.max(1, Number(limit) || 10));
+    const skip = (pageNumber - 1) * limitNumber;
+
+    // const books = await Book.find(filter)
+    //   .sort({
+    //     [sortField]: sortOrder,
+    //   })
+    //   .skip(skip)
+    //   .limit(limitNumber);
+    // const totalBooks = await Book.countDocuments(filter);
+
+    console.log('🚀 ~ getAllBooks ~ filter:', filter);
+    const [books, totalBooks] = await Promise.all([
+      Book.find(filter)
+        .sort({
+          [sortField]: sortOrder,
+        })
+        .skip(skip)
+        .limit(limitNumber),
+      Book.countDocuments(filter),
+    ]);
+
+    res.status(200).json({
+      totalBooks,
+      currentPage: pageNumber,
+      totalPages: Math.ceil(totalBooks / limitNumber),
+      books,
+    });
   } catch (error) {
     console.error(error);
     res.status(500).json({
